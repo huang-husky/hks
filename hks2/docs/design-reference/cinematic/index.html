@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181e2e">
+  <title>第一问 · 一场纸上赛跑</title>
+  <link rel="stylesheet" href="motion.css">
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">第一问<span aria-hidden="true">✦</span></div>
+    <ol class="steps" aria-label="探索进度">
+      <li aria-current="step">猜想</li><li>揭晓</li><li>手记</li>
+    </ol>
+    <button type="button" class="motion-control" id="motion-toggle" aria-pressed="false">减少动效</button>
+  </header>
+
+  <main class="layout" id="experiment" data-phase="guess">
+    <section class="intro" aria-labelledby="main-title">
+      <p class="edition">内置实验 <b aria-hidden="true">/</b> 手机识图</p>
+      <h1 id="main-title">一场<span>纸上赛跑<span class="period">。</span></span></h1>
+      <p class="premise">同一部手机，同一张照片。两款模型同时出发，参数少的会先到吗？</p>
+    </section>
+
+    <figure class="world" aria-label="纸雕场景与 A、B 模型的演示赛道">
+      <div class="scene" aria-hidden="true"></div>
+      <div class="top-scrim" aria-hidden="true"></div>
+      <div class="scene-caption" aria-hidden="true"><span>起跑线</span><span>终点</span></div>
+      <div class="track" aria-hidden="true">
+        <div class="lane lane-a">
+          <b class="lane-label">A</b><div class="rail"><i class="progress"></i><div class="runner"><span class="sprite"></span></div></div><b class="time" id="time-a">—</b>
+        </div>
+        <div class="lane lane-b">
+          <b class="lane-label">B</b><div class="rail"><i class="progress"></i><div class="runner"><span class="sprite"></span></div></div><b class="time" id="time-b">—</b>
+        </div>
+      </div>
+      <figcaption class="world-caption">演示数据 <span aria-hidden="true">·</span> 赛跑按用时比例放慢</figcaption>
+      <div class="paper" id="paper" hidden>
+        <span class="paper-label">第一问 · 实验手记</span>
+        <p id="paper-text">我想查清什么？</p>
+        <span class="paper-footer">同设备 · 同照片 · 同计时</span>
+      </div>
+    </figure>
+
+    <section class="desk" aria-label="完成这次实验">
+      <fieldset class="choices" id="choices">
+        <legend>你猜谁先认出照片？</legend>
+        <div class="pair">
+          <label class="choice choice-a"><input type="radio" name="guess" value="A" autocomplete="off"><span class="choice-body"><strong>A 模型</strong><small>200 万参数</small></span></label>
+          <label class="choice choice-b"><input type="radio" name="guess" value="B" autocomplete="off"><span class="choice-body"><strong>B 模型</strong><small>350 万参数</small></span></label>
+        </div>
+        <label class="choice choice-unsure"><input type="radio" name="guess" value="unsure" autocomplete="off"><span class="choice-body">我还拿不准</span></label>
+      </fieldset>
+
+      <div id="trace" class="trace" hidden><span>原来的猜测</span> <b id="guess-label"></b></div>
+      <div id="result" class="result" hidden>
+        <h2>B 先认出了照片。</h2>
+        <p>B 的参数更多，用时却更短。</p>
+        <dl class="numbers"><div><dt>A 用时</dt><dd>80 <small>ms</small></dd></div><div><dt>B 用时</dt><dd>25 <small>ms</small></dd></div></dl>
+      </div>
+      <div id="writing" class="writing" hidden>
+        <label for="question">如果再做一次，你想验证什么？</label>
+        <textarea id="question" rows="3" maxlength="160" placeholder="例如：换一部手机，结果还一样吗？"></textarea>
+      </div>
+      <p id="saved" class="saved" hidden>问题已经写进手记。</p>
+
+      <div class="actions">
+        <button type="button" id="action" class="primary" disabled><span>翻开结果</span><b aria-hidden="true">↗</b></button>
+        <button type="button" id="replay" class="quiet" hidden>重播赛跑</button>
+        <button type="button" id="reset" class="quiet" hidden>重新猜</button>
+      </div>
+      <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+  </main>
+</body>
+</html>

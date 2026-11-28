@@ -1,0 +1,379 @@
+/* 《第一问》的纸页与光线 */
+
+@font-face {
+  font-family: 'Mofa Pinyin';
+  src: url('/fonts/mofapinyin.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cushu Ti';
+  src: url('/fonts/cushuti.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Zhushi Ti';
+  src: url('/fonts/zhushiti.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --chapter-ground: #f3ebdb;
+  --chapter-gutter: clamp(1rem, 4vw, 3.5rem);
+  --paper: #f5eddc;
+  --paper-deep: #ece1ca;
+  --paper-panel: #fffdf8;
+  --field-paper: #fffaf0;
+  --ink: #293137;
+  --ink-soft: #53524b;
+  --ink-faint: #6b6052;
+  --accent: #9a4432;
+  --accent-deep: #773021;
+  --accent-soft: #f1ddcc;
+  --on-accent: #fff8ed;
+  --line: #cfc1a9;
+  --line-strong: #9b8970;
+  --danger: #a2321e;
+  --error-surface: #fbeee9;
+  --focus-ring: #9a4432;
+  --radius: 3px;
+  --ease: cubic-bezier(.22, .75, .24, 1);
+  --touch-size: 44px;
+  /* 默认衬线（标题、术语名、问题卡），可在界面里切 zhushiti */
+  --font-serif: 'Cushu Ti', 'Zhushi Ti', 'KaiTi', 'STKaiti', serif;
+  /* 主界面大标题与品牌字 */
+  --font-display: 'Mofa Pinyin', var(--font-serif);
+  /* 正文用系统自带的无衬线 */
+  --font-sans: 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+  --font-reading: 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'SimSun', serif;
+}
+
+.page:is([data-stage='entry'], [data-stage='focus']) {
+  color-scheme: dark;
+  --paper: #30252b;
+  --paper-deep: #382b30;
+  --paper-panel: #33282a;
+  --field-paper: #2b2227;
+  --ink: #fff0d8;
+  --ink-soft: #eccebb;
+  --ink-faint: #cbb4a8;
+  --accent: #ffbd8a;
+  --accent-deep: #ffd4ac;
+  --accent-soft: #56362e;
+  --on-accent: #33211b;
+  --line: #f9d3b54f;
+  --line-strong: #b58272;
+  --focus-ring: #ffd19b;
+  --danger: #ffb8a4;
+  --error-surface: #583531;
+}
+
+.page[data-stage='entry'] {
+  --chapter-ground: radial-gradient(ellipse at 85% 12%, #70402e 0%, #472c2b 38%, #251e27 82%);
+}
+
+.page[data-stage='focus'] {
+  --chapter-ground: radial-gradient(ellipse at 85% 4%, #25484b 0%, #1d2b3c 48%, #1a2135 85%);
+  --paper: #213449;
+  --paper-deep: #253d4e;
+  --paper-panel: #28394f;
+  --field-paper: #1c293b;
+  --ink: #fff2db;
+  --ink-soft: #c9d9d5;
+  --ink-faint: #b1c9c6;
+  --accent: #aee0ca;
+  --accent-deep: #cbefde;
+  --accent-soft: #294a4e;
+  --on-accent: #172d31;
+  --line: #c2e0d34a;
+  --line-strong: #729a9a;
+  --focus-ring: #afe9d4;
+}
+
+.page[data-stage='card'] {
+  --chapter-ground: radial-gradient(ellipse at 70% 0%, #edf0e0, #e2e8de 66%, #dce5dc);
+  --accent: #345c53;
+  --accent-deep: #23483f;
+  --accent-soft: #e3ece1;
+  --focus-ring: #305e56;
+  --line: #bfc8b2;
+  --line-strong: #84927c;
+}
+
+.page[data-stage='reflect'] {
+  --chapter-ground: #f3ebdd;
+}
+
+.page[data-stage='qcard'] {
+  --chapter-ground: radial-gradient(ellipse at 50% 0%, #f9e9c7, #ecd5ac 62%, #dfbd96);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  background-color: var(--paper);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  line-height: 1.5;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: 2.4rem; font-family: var(--font-display); font-weight: 300; letter-spacing: 0.05em; }
+h2 { font-size: 1.35rem; font-family: var(--font-serif); }
+h3 { font-size: 1.1rem; font-family: var(--font-serif); }
+
+p { margin: 0.5em 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+[data-stage-title] {
+  margin: 0;
+  font: 700 clamp(2rem, 5vw, 4.5rem)/1.13 var(--font-reading);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+/* 阶段切换时的朗读定位，交互控件继续显示键盘焦点。 */
+[data-stage-title]:focus {
+  outline: none;
+}
+
+/* —— 按钮 —— */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75em;
+  min-height: var(--touch-size);
+  padding: .55em 1em;
+  border-radius: var(--radius);
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.35;
+  text-align: left;
+  transition: background-color .17s var(--ease), color .17s var(--ease), border-color .17s var(--ease), transform .17s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+}
+
+.btn--ghost {
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+.btn:disabled:not(.btn--primary) {
+  opacity: .6;
+}
+
+.btn--primary:disabled {
+  color: var(--ink-soft);
+  border-color: var(--line);
+  background: var(--paper-deep);
+}
+
+.btn--quiet {
+  border-color: transparent;
+  padding-inline: .35rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+/* —— 表单 —— */
+.field {
+  display: block;
+  margin: 0.9rem 0;
+}
+
+.field__label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+
+.field__input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--field-paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  min-height: var(--touch-size);
+  padding: 0.55em 0.7em;
+  resize: vertical;
+}
+
+.field__input::placeholder {
+  color: var(--ink-faint);
+}
+
+.field__count {
+  display: block;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+/* —— 来源标签 —— */
+.tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  padding: 0 0.55em;
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  vertical-align: middle;
+  margin: 0 0.3em 0.2em 0;
+  white-space: nowrap;
+}
+
+.tag--builtin {
+  border-style: solid;
+  border-color: var(--ink-soft);
+  background: #e9eef4;
+  color: var(--ink);
+}
+
+.tag--ai {
+  border-style: dashed;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.tag--material {
+  border-style: double;
+  border-width: 3px;
+  padding: 0 0.5em;
+}
+
+/* —— 用户圈出的词（赭橙只给主要操作和用户的话）—— */
+.user-words {
+  color: var(--accent-deep);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 1px;
+}
+
+/* —— 错误提示 —— */
+.err {
+  margin-top: 1rem;
+  border-left: 4px solid var(--danger);
+  border-radius: 0;
+  background: var(--error-surface);
+  padding: 0.7rem 1rem;
+}
+
+.err__msg {
+  margin: 0 0 0.6em;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.err__actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.builtin-note {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--line-strong);
+  padding-left: 0.7em;
+}
+
+.paper-fold {
+  transform-origin: top center;
+  animation: paper-unfold .36s var(--ease) both;
+}
+
+@keyframes paper-unfold {
+  from { opacity: 0; transform: perspective(680px) rotateX(-22deg) translateY(-.3rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* —— 过场：只用来指路，可被系统设置关闭 —— */
+.reveal-enter-active {
+  animation: reveal-in 0.35s ease;
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
